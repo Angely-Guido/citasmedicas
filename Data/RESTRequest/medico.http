@@ -8,12 +8,12 @@ POST {{uri}}
 Content-Type: application/json
 
 {
-    "especialidad_id" : 3,
-    "nombre_completo" : "Anastacia Ruiz",
-    "licencia": "LIC-123480",
-    "telefono": "8569-2481",
-    "username": "AnaRuiz",
-    "password": "87654398"
+    "especialidad_id" : 2,
+    "nombre_completo" : "Angelica Rodriguez",
+    "licencia": "LIC-123760",
+    "telefono": "8578-2481",
+    "username": "angerodriz",
+    "password": "123@Nge.45"
 }
 ###
 

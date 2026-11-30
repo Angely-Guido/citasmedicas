@@ -22,7 +22,7 @@ export const routes: Routes = [
             .then(m => m.CitasComponent)
     },
     { path: 'login',
-        canActivate: [authGuard], data: {roles: [Roles.Admin, Roles.Medico, Roles.Paciente]},
+        //canActivate: [authGuard], data: {roles: [Roles.Admin, Roles.Medico, Roles.Paciente]},
         loadComponent: () => import('./components/login-component/login-component')
             .then(m => m.LoginComponent)
     },

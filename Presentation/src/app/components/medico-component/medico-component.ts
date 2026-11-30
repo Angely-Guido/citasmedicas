@@ -8,10 +8,21 @@ import { MatIconModule } from '@angular/material/icon';
 import { MatDialog, MatDialogModule } from '@angular/material/dialog';
 import { FrmMedico } from '../forms/frm-medico/frm-medico';
 import { DialogoGeneral } from '../forms/dialogo-general/dialogo-general';
+import { PrintService } from '../../shared/services/print-service';
+import { MatInputModule } from '@angular/material/input';
+import { MatFormFieldModule } from '@angular/material/form-field';
+import { MatExpansionModule } from '@angular/material/expansion';
+import { form, FormField } from '@angular/forms/signals';
+
+type FilterForm = {
+  nombre: string;
+  especialidad: string;
+  licencia: string;
+};
 
 @Component({
   imports: [MatTableModule, MatCardModule, MatButtonModule, MatIconModule,
-    MatDialogModule
+    MatDialogModule, MatInputModule, MatFormFieldModule, MatExpansionModule, FormField
   ],
   selector: 'app-medico-component',
   styleUrl: './medico-component.css',
@@ -22,7 +33,8 @@ import { DialogoGeneral } from '../forms/dialogo-general/dialogo-general';
 export class MedicoComponent implements OnInit {
 
   buscarID = signal<number | null>(null);
-
+  filtro :  { nombre: string; cedula: string; especialidad: string } = 
+            {nombre: '', cedula: '', especialidad: ''};
   displayedColumns: string[] = [
     'id',
     'nombre_completo', 
@@ -32,13 +44,22 @@ export class MedicoComponent implements OnInit {
     'botones'];
 
   dataSource = signal<MedicoModel[]>([]);
-
   srvMedico = inject(MedicoService);
-
+  srvPrint = inject(PrintService);
   dialog = inject(MatDialog);
+  panelFilterState = signal(false);
 
-  filtro :  { nombre: string; cedula: string; especialidad: string } = 
-            {nombre: '', cedula: '', especialidad: ''};
+  objFilter = signal<FilterForm>({
+    nombre : '',
+    especialidad: '',
+    licencia : ''
+  });
+
+  frmFilter = form(this.objFilter, (s) => {
+    s.nombre;
+    s.especialidad;
+    s.licencia;
+  });
 
   constructor() {
     effect(() => { //Para filtrar
@@ -134,6 +155,38 @@ export class MedicoComponent implements OnInit {
       });
   } //Fin de mostrarDialogo
 
+
+  onPrint(): void {
+  const columnas = ['Id', 'Nombre', 'Especialidad', 'Licencia', 'Teléfono'];
+
+  const filas = this.dataSource().map((fila) => [
+    fila.id?.toString() ?? '',
+    fila.nombre_completo,
+    fila.especialidad_nombre ?? '',
+    fila.licencia ?? '',
+    fila.telefono ?? '',
+    //fila.username ?? ''
+  ]);
+
+  this.srvPrint.print(columnas, filas, 'Catálogo de médicos');
+}
+
+  onFilterClose() {
+    this.resetFilter();
+
+  }
+  toggleFilterPanel(): void {
+    this.panelFilterState.update((isOpen) => !isOpen);
+  }
+
+  onFilterChange() {
+    this.filtro.nombre = this.objFilter().nombre;
+    this.filtro.especialidad = this.objFilter().especialidad;
+    this.filtro.cedula = this.objFilter().licencia;
+    // console.log(this.filtro);
+    this.filterMedicos();
+  }
+
   onResetPassword(idMedico: number): void {
 
   }
@@ -155,4 +208,7 @@ export class MedicoComponent implements OnInit {
   onCreate(): void {
     this.mostrarDialogo('nuevo cliente');
   }
+
+  
+
 }

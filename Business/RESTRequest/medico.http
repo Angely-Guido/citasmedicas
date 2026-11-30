@@ -40,3 +40,15 @@ Content-Type: application/json
     "username" : "juancita08",
     "password":  "@Agua0980"
 }
+###
+
+POST http://localhost:9090/api/auth/refresh-session/
+Content-Type: application/json
+
+{
+    "tkRef" : "juancita08"
+}
+###
+
+DELETE http://localhost:9090/api/auth/loggout/6
+Authorization: Bearer {{token}}

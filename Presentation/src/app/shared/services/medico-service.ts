@@ -1,7 +1,7 @@
 import { inject, Injectable, Service, signal } from '@angular/core';
 import { MedicoModel } from '../models/medico-model';
 import { HttpClient, httpResource } from '@angular/common/http';
-import { environment } from '../../../environments/environment.development';
+import { environment } from '../../../environments/environment';
 
 type ParametroMedico = Record<string, string | number | boolean>;
 

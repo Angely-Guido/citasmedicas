@@ -1,12 +1,11 @@
 <?php
 declare(strict_types=1);
-
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
 
 class User extends Model {
-    protected $table = 'usuarios';
+    protected $table   = 'usuarios';
     public $timestamps = false;
 
     protected $fillable = [
@@ -14,6 +13,7 @@ class User extends Model {
         'password',
         'rol_id',
         'activo',
+        'tkRef'
     ];
 
     protected $hidden = [
@@ -21,7 +21,7 @@ class User extends Model {
     ];
 
     protected $casts = [
-        'id' => 'integer',
+        'id'     => 'integer',
         'rol_id' => 'integer',
         'activo' => 'boolean'
     ];

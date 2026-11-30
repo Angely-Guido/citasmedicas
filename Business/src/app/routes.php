@@ -1,31 +1,32 @@
 <?php
 namespace App\controllers;
 
-use Slim\Routing\RouteCollectorProxy; 
+use Slim\Routing\RouteCollectorProxy;
 
 $app->group('/api', function(RouteCollectorProxy $api) {
-    $api->post('/auth/login', Auth::class . ':login'); 
-    $api->group('/medicos', function(RouteCollectorProxy $endpoint) { 
-        $endpoint->get('[/{id}]', Medico::class . ':read'); 
+    $api->group('/auth', function(RouteCollectorProxy $endpoint) {
+        $endpoint->post('/login', Auth::class . ':login');
+        $endpoint->delete('/loggout/{id}', Auth::class . ':loggout');
+        $endpoint->post('/refresh-session/{id}', Auth::class . ':refreshSession');
+    });
+    $api->group('/medicos', function(RouteCollectorProxy $endpoint) {
+        $endpoint->get('[/{id}]', Medico::class . ':read');
         $endpoint->get('/filter/{offset}/{limit}', Medico::class . ':filter');
         $endpoint->post('', Medico::class . ':create');
         $endpoint->put('/{id}', Medico::class . ':update');
         $endpoint->delete('/{id}', Medico::class . ':delete');
     });
-
-
-    $api->group('/pacientes', function(RouteCollectorProxy $url) {
-        $url->get('[/{id}]', Paciente::class . ':read');
-        $url->get('/filter/{offset}/{limit}', Paciente::class . ':filter');
-        $url->post('', Paciente::class . ':create');
-        $url->put('/{id}', Paciente::class . ':update');
-        $url->delete('/{id}', Paciente::class . ':delete');
+    $api->group('/pacientes', function(RouteCollectorProxy $endpoint) {
+        $endpoint->get('[/{id}]', Paciente::class . ':read');
+        $endpoint->get('/filter/{offset}/{limit}', Paciente::class . ':filter');
+        $endpoint->post('', Paciente::class . ':create');
+        $endpoint->put('/{id}', Paciente::class . ':update');
+        $endpoint->delete('/{id}', Paciente::class . ':delete');
     });
-
-    $api->group('/citas', function(RouteCollectorProxy $url) {
-        $url->get('/paciente/{id}', Citas::class . ':readPaciente');
-        $url->get('/medico/{id}', Citas::class . ':readMedico');
-        $url->post('', Citas::class . ':create');
+    $api->group('/citas', function(RouteCollectorProxy $endpoint) {
+        $endpoint->get('/paciente/{id}', Citas::class . ':readPaciente');
+        $endpoint->get('/medico/{id}', Citas::class . ':readMedico');
+        $endpoint->post('', Citas::class . ':create');
+        //$endpoint->put('/{id}', Citas::class . ':update');
     });
-
 });
